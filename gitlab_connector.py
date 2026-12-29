@@ -41,7 +41,10 @@ class GitlabConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Empty response and no information in the header, Status Code: {response.status_code}"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Empty response and no information in the header, Status Code: {response.status_code}",
+            ),
             None,
         )
 
@@ -72,14 +75,21 @@ class GitlabConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -151,7 +161,9 @@ class GitlabConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = f"{self._base_url}{endpoint}"
@@ -165,10 +177,20 @@ class GitlabConnector(BaseConnector):
             )
         except requests.exceptions.ConnectionError:
             error_msg = f"Connection refused by the server: {url}"
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {error_msg!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {error_msg!s}"
+                ),
+                resp_json,
+            )
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {error_message}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {error_message}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -177,7 +199,9 @@ class GitlabConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
 
         # make rest call
-        ret_val, response = self._make_rest_call("/users", action_result, params=None, headers=self._rest_auth_header)
+        ret_val, response = self._make_rest_call(
+            "/users", action_result, params=None, headers=self._rest_auth_header
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Test Connectivity Failed")
@@ -194,7 +218,9 @@ class GitlabConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         # make rest call
-        ret_val, response = self._make_rest_call("/users", action_result, params=None, headers=self._rest_auth_header)
+        ret_val, response = self._make_rest_call(
+            "/users", action_result, params=None, headers=self._rest_auth_header
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -210,7 +236,9 @@ class GitlabConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         # make rest call
-        ret_val, response = self._make_rest_call("/projects", action_result, params=None, headers=self._rest_auth_header)
+        ret_val, response = self._make_rest_call(
+            "/projects", action_result, params=None, headers=self._rest_auth_header
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -244,7 +272,10 @@ class GitlabConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            f"/projects/{project_id}/repository/branches", action_result, params=None, headers=self._rest_auth_header
+            f"/projects/{project_id}/repository/branches",
+            action_result,
+            params=None,
+            headers=self._rest_auth_header,
         )
 
         if phantom.is_fail(ret_val):
@@ -270,7 +301,12 @@ class GitlabConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            f"/projects/{project_id}/triggers", action_result, method="post", params=None, headers=self._rest_auth_header, data=trigger_data
+            f"/projects/{project_id}/triggers",
+            action_result,
+            method="post",
+            params=None,
+            headers=self._rest_auth_header,
+            data=trigger_data,
         )
 
         if phantom.is_fail(ret_val):
@@ -292,7 +328,12 @@ class GitlabConnector(BaseConnector):
             return action_result.get_status()
 
         # make rest call
-        ret_val, response = self._make_rest_call(f"/projects/{project_id}/triggers", action_result, params=None, headers=self._rest_auth_header)
+        ret_val, response = self._make_rest_call(
+            f"/projects/{project_id}/triggers",
+            action_result,
+            params=None,
+            headers=self._rest_auth_header,
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -320,7 +361,11 @@ class GitlabConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            f"/projects/{project_id}/trigger/pipeline", action_result, method="post", params=rest_params, headers=self._rest_auth_header
+            f"/projects/{project_id}/trigger/pipeline",
+            action_result,
+            method="post",
+            params=rest_params,
+            headers=self._rest_auth_header,
         )
 
         if phantom.is_fail(ret_val):
@@ -439,7 +484,13 @@ if __name__ == "__main__":
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=False, data=data, headers=headers, timeout=consts.GITLAB_DEFAULT_TIMEOUT)
+            r2 = requests.post(
+                login_url,
+                verify=False,
+                data=data,
+                headers=headers,
+                timeout=consts.GITLAB_DEFAULT_TIMEOUT,
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))

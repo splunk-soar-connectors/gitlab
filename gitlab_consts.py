@@ -9,4 +9,6 @@ GITLAB_API_BASE_URL = "https://{0}/api/v4"
 GITLAB_DEFAULT_TIMEOUT = 30
 
 # messages
-GITLAB_ERROR_MESSAGE_UNKNOWN = "Unknown error occurred. Please check the asset configuration and|or action parameters."
+GITLAB_ERROR_MESSAGE_UNKNOWN = (
+    "Unknown error occurred. Please check the asset configuration and|or action parameters."
+)
