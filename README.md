@@ -1,7 +1,7 @@
 # GitLab
 
 Publisher: Peter Bertel <br>
-Connector Version: 3.0.0 <br>
+Connector Version: 3.0.1 <br>
 Product Vendor: GitLab <br>
 Product Name: GitLab <br>
 Minimum Product Version: 7.0.0
