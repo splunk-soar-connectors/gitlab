@@ -4,7 +4,7 @@ Publisher: Peter Bertel <br>
 Connector Version: 3.0.0 <br>
 Product Vendor: GitLab <br>
 Product Name: GitLab <br>
-Minimum Product Version: 6.0.0
+Minimum Product Version: 7.0.0
 
 This app integrates with a GitLab instance to perform various lookups and execute CI/CD pipelines
 
