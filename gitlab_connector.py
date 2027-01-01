@@ -1,4 +1,4 @@
-# File: gitlab_connector.py
+# This source file is gitlab_connector.py.
 # Copyright (c) Peter Bertel, 2020-2026
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
@@ -32,7 +32,6 @@ class GitlabConnector(BaseConnector):
         # Variable to hold a base_url in case the app makes REST calls
         # Do note that the app json defines the asset config, so please
         # modify this as you deem fit.
-        # self._base_url = "{}/api/v4".format(config.get('gitlab_location'))
 
         self._base_url = None
 
@@ -171,7 +170,6 @@ class GitlabConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 verify=config.get("verify_server_cert", True),
                 **kwargs,
             )
